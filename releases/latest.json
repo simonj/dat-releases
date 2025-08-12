@@ -1,0 +1,19 @@
+{
+  "version": "v0.0.1",
+  "notes": "Initial beta release",
+  "pub_date": "2025-08-10T20:23:34Z",
+  "platforms": {
+    "darwin-universal": {
+      "signature": "",
+      "url": "https://simonj.github.io/dat-releases/releases/v0.0.1/Dat_0.0.1_universal.dmg"
+    },
+    "linux-x86_64": {
+      "signature": "",
+      "url": "https://simonj.github.io/dat-releases/releases/v0.0.1/dat_0.0.1_amd64.AppImage"
+    },
+    "windows-x86_64": {
+      "signature": "",
+      "url": "https://simonj.github.io/dat-releases/releases/v0.0.1/Dat_0.0.1_x64_en-US.msi"
+    }
+  }
+}
