@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dat - Debug Application for macOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .version {
+            background: #f0f0f0;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-family: monospace;
+        }
+        
+        .downloads {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .platform {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .size {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dat</h1>
+        <p class="subtitle">Fast, native debugging application for macOS, Windows & Linux</p>
+        
+        <div class="version">
+            <strong>Latest Version:</strong> <span id="version">Loading...</span>
+        </div>
+        
+        <div class="downloads" id="downloads">
+            <div class="loading">Loading releases...</div>
+        </div>
+        
+        <div class="footer">
+            Dat automatically checks for updates
+        </div>
+    </div>
+    
+    <script>
+        async function loadReleases() {
+            try {
+                const response = await fetch('./releases/latest.json');
+                const data = await response.json();
+                
+                document.getElementById('version').textContent = data.version;
+                
+                const downloadsDiv = document.getElementById('downloads');
+                downloadsDiv.innerHTML = '';
+                
+                data.platforms.forEach(platform => {
+                    const link = document.createElement('a');
+                    link.href = platform.url;
+                    link.className = 'download-btn';
+                    link.innerHTML = `
+                        <span class="platform">${platform.name}</span>
+                        <span class="size">${platform.size}</span>
+                    `;
+                    downloadsDiv.appendChild(link);
+                });
+            } catch (error) {
+                document.getElementById('downloads').innerHTML = '<div class="loading">Failed to load releases</div>';
+                console.error('Error loading releases:', error);
+            }
+        }
+        
+        loadReleases();
+    </script>
+</body>
+</html>
